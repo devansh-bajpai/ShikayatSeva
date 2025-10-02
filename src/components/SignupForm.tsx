@@ -1,9 +1,9 @@
 import { useForm } from "react-hook-form"
 import { createUserWithEmailAndPassword } from "firebase/auth"
 import { auth } from "../firebase"
-import { useState } from "react"
-import { Link, useNavigate } from "react-router-dom"   // ✅ CHANGE (added useNavigate)
-
+import { useState, useEffect } from "react"
+import { Link, useNavigate } from "react-router-dom"   
+import { onAuthStateChanged } from "firebase/auth" 
 type FormData = {
   email: string
   password: string
@@ -13,8 +13,13 @@ type FormData = {
 export default function SignupForm() {
   const { register, handleSubmit } = useForm<FormData>()
   const [message, setMessage] = useState("")
-  const navigate = useNavigate()   // ✅ CHANGE (initialize navigate)
-
+  const navigate = useNavigate()   
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, (user) => {
+      if (user) navigate("/dashboard")   // redirect logged-in users to dashboard
+    })
+    return () => unsub()
+  }, [navigate])
   const onSubmit = async (data: FormData) => {
     if (data.password !== data.confirmPassword) {
       setMessage("Passwords do not match!")
@@ -23,14 +28,13 @@ export default function SignupForm() {
     try {
       await createUserWithEmailAndPassword(auth, data.email, data.password)
       setMessage("Signup successful 🎉")
-      navigate("/")   // ✅ CHANGE (redirect to home after signup)
+      navigate("/dashboard")
     } catch (err: any) {
       setMessage(err.message)
     }
   }
 
   return (
-    // ✅ CHANGE (wrapper div to center the form)
     <div className="flex items-center justify-center min-h-screen">
       <form
         onSubmit={handleSubmit(onSubmit)}

@@ -1,8 +1,8 @@
 import { useForm } from "react-hook-form"
-import { signInWithEmailAndPassword } from "firebase/auth"
+import { signInWithEmailAndPassword, onAuthStateChanged  } from "firebase/auth"
 import { auth } from "../firebase"
-import { useState } from "react"
-import { Link, useNavigate } from "react-router-dom"   // ✅ CHANGE (added useNavigate)
+import { useState, useEffect } from "react"
+import { Link, useNavigate } from "react-router-dom"   
 
 type FormData = {
   email: string
@@ -12,20 +12,27 @@ type FormData = {
 export default function LoginForm() {
   const { register, handleSubmit } = useForm<FormData>()
   const [message, setMessage] = useState("")
-  const navigate = useNavigate()   // ✅ CHANGE (initialize navigate)
-
+  const navigate = useNavigate()   
+  // Redirect logged-in users to dashboard
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, (user) => {
+      if (user) navigate("/dashboard")
+    })
+    return () => unsub()
+  }, [navigate])
+  
   const onSubmit = async (data: FormData) => {
     try {
       await signInWithEmailAndPassword(auth, data.email, data.password)
       setMessage("Login successful ✅")
-      navigate("/")   // ✅ CHANGE (redirect to home after login)
+      navigate("/dashboard")
     } catch (err: any) {
       setMessage(err.message)
     }
   }
 
   return (
-    // ✅ CHANGE (wrapper div to center the form)
+
     <div className="flex items-center justify-center min-h-screen">
       <form
         onSubmit={handleSubmit(onSubmit)}

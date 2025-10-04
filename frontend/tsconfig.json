@@ -23,8 +23,9 @@
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",              
-    "types": ["react", "react-dom"]  
+    "types": ["react", "react-dom"],
+    "ignoreDeprecations": "6.0" // To sil;ence error in moduleResolution: Node
   },
-  "include": ["frontend/src"],
+  "include": ["frontend/src", "src"],
   "references": []
 }

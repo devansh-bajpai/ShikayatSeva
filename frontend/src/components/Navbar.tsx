@@ -19,7 +19,7 @@ export default function Navbar() {
         {user ? (
           <Link to="/dashboard">My Profile</Link>
         ) : (
-          <Link to="/login">Sign In</Link>
+          <Link to="/auth">Sign In</Link>
         )}
       </div>
     </nav>

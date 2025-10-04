@@ -6,6 +6,7 @@ type Props = { user: User }
 
 export default function App({ user }: Props) {
   const handleLogout = async () => {
+    await localStorage.clear()
     await signOut(auth)
   }
 

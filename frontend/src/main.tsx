@@ -10,7 +10,7 @@ import Footer from "./components/Footer"
 import ProtectedRoute from "./components/ProtectedRoute"
 
 // Pages
-import Dashboard from "../src/pages/Dashboard"
+import Dashboard from "./pages/Dashboard"
 import LoginForm from "./components/LoginForm"
 import SignupForm from "./components/SignupForm"
 import Home from "./pages/Home"

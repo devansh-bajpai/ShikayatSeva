@@ -1,34 +1,25 @@
-import { useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { auth } from "../firebase";
 
 export default function AdminLogin() {
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
-  const [error, setError] = useState("")
-  const navigate = useNavigate()
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setError("")
+    e.preventDefault();
+    setError("");
 
     try {
-      const res = await fetch("http://localhost:5000/api/admin/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      })
-      const data = await res.json()
-
-      if (res.ok) {
-        localStorage.setItem("adminToken", data.token)
-        navigate("/admin-dashboard")
-      } else {
-        setError(data.message || "Invalid credentials")
-      }
+      await signInWithEmailAndPassword(auth, email, password);
+      navigate("/admin/complaints");
     } catch (err) {
-      setError("Network error")
+      setError("Invalid admin credentials");
     }
-  }
+  };
 
   return (
     <div className="max-w-sm mx-auto mt-20 bg-white shadow p-6 rounded-lg">
@@ -57,5 +48,5 @@ export default function AdminLogin() {
         </button>
       </form>
     </div>
-  )
+  );
 }

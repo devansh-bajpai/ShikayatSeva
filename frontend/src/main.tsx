@@ -8,7 +8,8 @@ import "./index.css"
 import Navbar from "./components/Navbar"
 import Footer from "./components/Footer"
 import ProtectedRoute from "./components/ProtectedRoute"
-
+import TrackComplaints from "./pages/admin/TrackComplaints"
+import AdminLogin from "./components/AdminLogin"
 // Pages
 import Dashboard from "./pages/Dashboard"
 import LoginForm from "./components/LoginForm"
@@ -32,7 +33,7 @@ function AppWrapper() {
         <Route path="/testimonials" element={<TestimonialsPage />} />
         <Route path="/reviews" element={<ReviewsPage />} />
         <Route path="/help" element={<Help />} />
-
+        <Route path="/admin-login" element={<AdminLogin />} />
         {/* Protected Routes */}
         <Route
           path="/submit-complaint"
@@ -58,6 +59,16 @@ function AppWrapper() {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/admin/complaints"
+          element={
+            <ProtectedRoute adminOnly>
+              <TrackComplaints />
+            </ProtectedRoute>
+          }
+        />
+        
+
       </Routes>
       <Footer />
     </>

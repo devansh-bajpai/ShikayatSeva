@@ -1,6 +1,8 @@
 import { useState } from "react"
 import { useAuth } from "../context/AuthContext"
-import { submitComplaint } from "../services/firestore"
+// import { submitComplaint } from "../services/firestore"
+import { auth, db } from "../firebase"
+import { collection, addDoc, serverTimestamp } from "firebase/firestore"
 
 type LocationType = {
   latitude: number
@@ -52,13 +54,23 @@ export default function SubmitComplaint() {
     setSubmitting(true)
 
     try {
-      await submitComplaint({
-        userId: user.uid,
+      // await submitComplaint({
+      //   userId: user.uid,
+      //   title: formData.title,
+      //   description: formData.description,
+      //   department: formData.department,
+      //   location: location || { latitude: 0, longitude: 0 },
+      //   imageFile: imageFile || undefined,
+      // })
+      
+      const user = auth.currentUser;
+      await addDoc(collection(db, "complaints"), {
         title: formData.title,
         description: formData.description,
+        phone: parseInt(formData.phone),
+        userId: user?.uid,
         department: formData.department,
-        location: location || { latitude: 0, longitude: 0 },
-        imageFile: imageFile || undefined,
+        time: serverTimestamp()
       })
 
       setSuccess(true)

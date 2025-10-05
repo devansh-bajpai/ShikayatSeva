@@ -24,7 +24,7 @@
     "noEmit": true,
     "jsx": "react-jsx",              
     "types": ["react", "react-dom"],
-    "ignoreDeprecations": "6.0" // To sil;ence error in moduleResolution: Node
+    "ignoreDeprecations": "6.0" // To silence error in moduleResolution: Node
   },
   "include": ["frontend/src", "src"],
   "references": []

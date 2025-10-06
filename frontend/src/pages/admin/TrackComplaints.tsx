@@ -25,6 +25,10 @@ export default function TrackComplaints() {
   const { user, loading } = useAuth()
   const [fetchedArray, setFetchedArray] = useState<Complaint[]>([])
   const [filter, setFilter] = useState<string>("")
+  const [selectedStatus, setSelectedStatus] = useState<{ [id: string]: string }>(
+    {}
+  )
+  const [successMsg, setSuccessMsg] = useState<string>("")
 
   useEffect(() => {
     if (loading || !user) return;
@@ -46,12 +50,18 @@ export default function TrackComplaints() {
     return () => unsubscribe();
   }, [user, loading]);
 
+  const handleStatusChange = (id: string, value: string) => {
+    setSelectedStatus((prev) => ({ ...prev, [id]: value }));
+  };
+
   const updateComplaintStatus = async (id: string, newStatus: string) => {
     try {
-      await updateDoc(doc(db, "complaints", id), { status: newStatus })
-      console.log("✅ Status updated successfully")
+      await updateDoc(doc(db, "complaints", id), { status: newStatus });
+      setSuccessMsg("Status updated successfully!");
+      setTimeout(() => setSuccessMsg(""), 2000);
     } catch (err) {
-      console.error("❌ Failed to update status:", err)
+      setSuccessMsg("Failed to update status.");
+      setTimeout(() => setSuccessMsg(""), 2000);
     }
   }
 
@@ -139,10 +149,8 @@ export default function TrackComplaints() {
               <div className="mt-3 flex items-center justify-between">
                 <select
                   className="border rounded p-1 text-sm"
-                  defaultValue={complaint.status || "Pending"}
-                  onChange={(e) =>
-                    updateComplaintStatus(complaint.id, e.target.value)
-                  }
+                  value={selectedStatus[complaint.id] ?? complaint.status ?? "Pending"}
+                  onChange={(e) => handleStatusChange(complaint.id, e.target.value)}
                 >
                   <option value="Pending">Pending</option>
                   <option value="In Progress">In Progress</option>
@@ -150,7 +158,12 @@ export default function TrackComplaints() {
                   <option value="Rejected">Rejected</option>
                 </select>
                 <button
-                  onClick={() => updateComplaintStatus(complaint.id, "Resolved")}
+                  onClick={() =>
+                    updateComplaintStatus(
+                      complaint.id,
+                      selectedStatus[complaint.id] ?? complaint.status ?? "Pending"
+                    )
+                  }
                   className="px-3 py-1 bg-blue-600 text-white rounded text-sm hover:bg-blue-700 transition"
                 >
                   Update
@@ -163,6 +176,13 @@ export default function TrackComplaints() {
           <p className="text-gray-500 mt-10">No complaints found.</p>
         )}
       </div>
+
+      {/* Success Message */}
+      {successMsg && (
+        <div className="fixed top-4 left-1/2 transform -translate-x-1/2 bg-green-100 text-green-800 px-4 py-2 rounded shadow z-50">
+          {successMsg}
+        </div>
+      )}
     </div>
   )
 }

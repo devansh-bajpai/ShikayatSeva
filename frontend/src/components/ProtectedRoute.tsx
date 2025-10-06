@@ -6,7 +6,6 @@ interface ProtectedRouteProps {
   children: ReactNode;
   adminOnly?: boolean;
 }
-
 export default function ProtectedRoute({ children, adminOnly }: ProtectedRouteProps) {
   const { user, loading } = useAuth();
 
@@ -18,7 +17,6 @@ export default function ProtectedRoute({ children, adminOnly }: ProtectedRoutePr
     return <Navigate to="/auth" replace />;
   }
 
-  // If adminOnly is true, check email
   if (adminOnly && user.email !== "admin@shikayatseva.com") {
     return <Navigate to="/" replace />;
   }

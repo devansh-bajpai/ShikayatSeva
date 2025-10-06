@@ -11,12 +11,23 @@ export default function AdminLogin() {
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError("");
+    setError(""); 
 
     try {
-      await signInWithEmailAndPassword(auth, email, password);
-      navigate("/admin/complaints");
+      // Step 1: Sign in the user
+      const userCred = await signInWithEmailAndPassword(auth, email, password);
+      const user = userCred.user;
+
+      // Step 2: Check if the user is the admin
+      if (user.email === "admin@shikayatseva.com") {
+        // Admin logged in, navigate to the complaints page
+        navigate("/admin/complaints");
+      } else {
+        // If the user is not admin, deny access
+        setError("Access denied. Admin only.");
+      }
     } catch (err) {
+      // Handle any login errors (e.g., invalid credentials)
       setError("Invalid admin credentials");
     }
   };

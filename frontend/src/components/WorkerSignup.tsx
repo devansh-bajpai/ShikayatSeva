@@ -1,8 +1,9 @@
 import { useForm } from "react-hook-form";
 import { createUserWithEmailAndPassword, onAuthStateChanged } from "firebase/auth";
-import { auth } from "../firebase";
+import { auth, db } from "../firebase";
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { serverTimestamp, setDoc, doc } from "firebase/firestore";
 type FormData = {
   email: string;
   password: string;
@@ -29,7 +30,14 @@ export default function WorkerSignup() {
     }
     setLoading(true);
     try {
-      await createUserWithEmailAndPassword(auth, data.email, data.password);
+      const userCredential = await createUserWithEmailAndPassword(auth, data.email, data.password);
+      const user = userCredential.user;
+      await setDoc(doc(db, "workers", user.uid), {
+        email: data.email,
+        role: "worker",
+        createdAt: serverTimestamp(),
+      });
+
       setMessage("🎉 Worker account created successfully!");
       navigate("/worker/dashboard");
     } catch (err: any) {

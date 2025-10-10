@@ -18,17 +18,18 @@ import { SparklesIcon, ClipboardDocumentCheckIcon, ChatBubbleBottomCenterTextIco
 import React from "react";
 export default function Hero() {
   return (
-    <div className="relative bg-gradient-to-br from-blue-50 via-white to-blue-100 overflow-hidden">
+    <div className="relative bg-[#101829] overflow-hidden">
       {/* Background pattern overlay */}
       <div className="absolute inset-0 bg-[url('/pattern.svg')] opacity-10 bg-repeat"></div>
 
       {/* Main content */}
       <div className="max-w-7xl mx-auto px-6 py-20 relative z-10 text-center">
-        <h1 className="text-4xl md:text-5xl font-extrabold text-blue-900 leading-tight mb-4">
-          Welcome to <span className="text-yellow-500">Shikayat Seva</span>
+        <h1 className="text-4xl md:text-5xl font-extrabold text-white leading-tight mb-4">
+          Welcome to <span className="text-yellow-400">Shikayat Seva</span>
         </h1>
-        <p className="text-lg text-gray-600 mb-8">
-          Easily submit, track, and resolve your city complaints with a few clicks.
+
+        <p className="text-lg text-gray-300 mb-8">
+          Easily submit, track, and resolve your city complaints with just a few clicks.
         </p>
 
         <Link
@@ -38,43 +39,57 @@ export default function Hero() {
           🚀 Submit Complaint
         </Link>
 
-        {/* Feature Cards */}
+        {/* Feature Cards Section */}
         <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           <FeatureCard
-            icon={<ClipboardDocumentCheckIcon className="w-10 h-10 text-yellow-500" />}
+            icon={<i className="fas fa-file-alt text-yellow-400 text-3xl"></i>}
             title="Easy Complaint Submission"
-            description="Log your complaints in under a minute using a user-friendly form."
+            description="Log your complaints in under a minute using our intuitive form."
           />
           <FeatureCard
-            icon={<SparklesIcon className="w-10 h-10 text-yellow-500" />}
+            icon={<i className="fas fa-bolt text-yellow-400 text-3xl"></i>}
             title="Live Complaint Tracking"
             description="Track your complaint status and updates in real-time."
           />
           <FeatureCard
-            icon={<ChatBubbleBottomCenterTextIcon className="w-10 h-10 text-yellow-500" />}
+            icon={<i className="fas fa-headset text-yellow-400 text-3xl"></i>}
             title="Support & Help Center"
             description="Connect with officials or browse FAQs to resolve your queries."
           />
         </div>
       </div>
     </div>
-  );
+  )
 }
 
+/* 🟦 FeatureCard Component (dark-themed, visually balanced) */
 function FeatureCard({
   icon,
   title,
   description,
 }: {
-  icon: React.ReactNode;
-  title: string;
-  description: string;
+  icon: React.ReactNode
+  title: string
+  description: string
 }) {
   return (
-    <div className="bg-white hover:shadow-xl transition-shadow duration-300 rounded-xl p-6 text-left border border-gray-100">
-      <div className="mb-4">{icon}</div>
-      <h3 className="text-lg font-semibold text-blue-800 mb-2">{title}</h3>
-      <p className="text-gray-600 text-sm">{description}</p>
+    <div className="bg-[#1E2939] rounded-2xl shadow-md p-6 text-center hover:shadow-xl hover:bg-[#253246] transition-all duration-300 border border-white/5">
+      {/* Icon */}
+      <div className="flex justify-center mb-4">
+        <div className="p-3 bg-[#2A3A4F] rounded-full shadow-inner">
+          {icon}
+        </div>
+      </div>
+
+      {/* Title */}
+      <h3 className="text-lg font-semibold mb-2 text-white tracking-wide">
+        {title}
+      </h3>
+
+      {/* Description */}
+      <p className="text-gray-300 text-sm leading-relaxed">
+        {description}
+      </p>
     </div>
-  );
+  )
 }

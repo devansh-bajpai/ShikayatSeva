@@ -22,8 +22,8 @@ export default function ProtectedRoute({ children, adminOnly = false }: Props) {
   }
 
   // 🔹 Restrict admin-only routes
-  if (adminOnly && user.role !== "admin") {
-    return <Navigate to="/" replace />;
+  if (adminOnly && user.email !== "admin@shikayatseva.com") {
+  return <Navigate to="/" replace />;
   }
 
   return children;

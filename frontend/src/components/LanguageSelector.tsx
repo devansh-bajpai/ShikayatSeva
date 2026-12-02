@@ -1,6 +1,17 @@
 import { useState } from "react"
 
-const languages = ["English", "Hindi", "Marathi", "Tamil", "Telugu"]
+const languages = [
+  "English",
+  "Hindi",
+  "Marathi",
+  "Tamil",
+  "Telugu",
+  "Bengali",
+  "Gujarati",
+  "Kannada",
+  "Malayalam",
+  "Punjabi"
+]
 
 export default function LanguageSelector() {
   const [lang, setLang] = useState("English")
